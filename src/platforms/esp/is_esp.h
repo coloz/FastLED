@@ -25,6 +25,7 @@
 /// - FL_IS_ESP_32C6: ESP32-C6 (RISC-V)
 /// - FL_IS_ESP_32H2: ESP32-H2 (RISC-V)
 /// - FL_IS_ESP_32P4: ESP32-P4 (dual-core RISC-V)
+/// - FL_IS_ESP_32S31: ESP32-S31 (dual-core RISC-V)
 /// - FL_IS_ESP32_XTENSA: ESP32 with Xtensa cores
 /// - FL_IS_ESP32_RISCV: ESP32 with RISC-V cores
 /// - FL_IS_IDF_4_OR_HIGHER: ESP-IDF 4.x or higher
@@ -48,7 +49,7 @@
     defined(CONFIG_IDF_TARGET_ESP32S3) || defined(CONFIG_IDF_TARGET_ESP32C2) || \
     defined(CONFIG_IDF_TARGET_ESP32C3) || defined(CONFIG_IDF_TARGET_ESP32C5) || \
     defined(CONFIG_IDF_TARGET_ESP32C6) || defined(CONFIG_IDF_TARGET_ESP32H2) || \
-    defined(CONFIG_IDF_TARGET_ESP32P4)
+    defined(CONFIG_IDF_TARGET_ESP32P4) || defined(CONFIG_IDF_TARGET_ESP32S31)
 #define FL_IS_ESP32
 #endif
 
@@ -108,6 +109,11 @@
 #define FL_IS_ESP_32P4
 #endif
 
+// FL_IS_ESP_32S31 - ESP32-S31 (RISC-V, Arduino-ESP32 4.x / IDF 6)
+#if defined(CONFIG_IDF_TARGET_ESP32S31)
+#define FL_IS_ESP_32S31
+#endif
+
 // ============================================================================
 // ESP32 Architecture Detection - Xtensa vs RISC-V
 // ============================================================================
@@ -117,7 +123,7 @@
 #define FL_IS_ESP32_XTENSA
 #endif
 
-// FL_IS_ESP32_RISCV - ESP32 with RISC-V cores (ESP32-C2/C3/C5/C6/H2/P4)
+// FL_IS_ESP32_RISCV - ESP32 with RISC-V cores (ESP32-C2/C3/C5/C6/H2/P4/S31)
 #if defined(FL_IS_ESP32) && defined(CONFIG_IDF_TARGET_ARCH_RISCV)
 #define FL_IS_ESP32_RISCV
 #endif
